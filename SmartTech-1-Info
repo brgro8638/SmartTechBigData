@@ -2,6 +2,9 @@ Generelt om våre løsninger på Smart Tech oblig 1
 
 Navn i parentes indikerer hvilket gruppemedlem som hadde hovedansvar for oppgaven, men alle løsningene (og relatert teori) ble diskutert og gjennomgått i fellesskap.
 
+Oppgave 1 
+Vi lukkast desverre ikkje å oppdrive ein SBC eller tilsvarende komponenter for å utføreoppgaven og har valgt å nedprioritere denne oppgaven.
+
 Oppgave 2a (Valeriya)
 Det ble spilt inn en presetasjon hvor det ble forklart hva CABAC-algoritmen er, hvordan den fungerer, hvordan den brukes og sammenlignet med Huffman.
 
@@ -10,6 +13,9 @@ Oppgave 2b (Tarjei)
 Oppgave 3 (Tarjei)
 
 Oppgave 4 (Brede)
+Programmet bygger på python og bruker streamlit for gui. Programmet demonstrerer visuelt den relative tiden lossless kompresjonsmetoder bruker på å komprimere en valgt Excelfil.
+Teorien blei gjennomgått programmatisk i en jupyter-notebook (som også blei brukt av hovedansvarlig Brede for å studere konseptene) før den ble konsolidert i ein fungerande streamlit app, jupyter nb er uansett inkludert i innleveringen dersom den skulle være av interesse. 
+Appen gjør også relevante målinger av komresjonen som demonstreres visuelt, som oppgaveteksten etterspør. 
 
 Oppgave 6 (Tarjei)
 
