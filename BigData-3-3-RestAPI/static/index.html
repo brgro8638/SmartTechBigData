@@ -1,0 +1,587 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Symptom Tracker</title>
+<style>
+  :root {
+    --bg:#f5f6f8; --card:#ffffff; --text:#1c2128; --muted:#667085; --border:#e2e5ea;
+    --accent:#2563eb; --accent-text:#ffffff; --danger:#d92d20; --chip:#e6eeff; --chip-text:#1d4ed8;
+    --ok:#067647; --warn:#b54708;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg:#0f1318; --card:#171c23; --text:#e8ebef; --muted:#98a2b3; --border:#2a313b;
+      --accent:#4f8cff; --accent-text:#0b1020; --danger:#f97066; --chip:#1c2a47; --chip-text:#9db9ff;
+      --ok:#47cd89; --warn:#fdb022;
+    }
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body { margin:0; background:var(--bg); color:var(--text); font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+  main { max-width: 860px; margin: 0 auto; padding: 16px; }
+  h2 { font-size: 20px; margin: 0; }
+  h3 { font-size: 15px; margin: 24px 0 8px; }
+  .muted { color: var(--muted); font-size: 13px; }
+
+  header.top { background:var(--card); border-bottom:1px solid var(--border); }
+  header.top .in { max-width:860px; margin:0 auto; padding:12px 16px; display:flex; align-items:center; gap:12px; flex-wrap:wrap; }
+  .brand { font-weight:700; font-size:17px; margin-right:auto; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:99px; background:var(--chip); color:var(--chip-text); text-transform:uppercase; letter-spacing:.04em; }
+
+  nav.tabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:16px; }
+  nav.tabs button, .subtabs button { background:transparent; border:1px solid transparent; color:var(--muted); padding:7px 12px; border-radius:8px; cursor:pointer; font:inherit; }
+  nav.tabs button.active, .subtabs button.active { background:var(--card); border-color:var(--border); color:var(--text); font-weight:600; }
+  .subtabs { display:flex; gap:4px; flex-wrap:wrap; margin-bottom:12px; }
+
+  .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:16px; margin-bottom:12px; }
+  .head { display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; }
+  .row { display:flex; justify-content:space-between; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .stack > * + * { margin-top:14px; }
+  .actions { display:flex; gap:8px; margin-top:12px; flex-wrap:wrap; }
+  .inline { display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; margin-bottom:12px; }
+
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+  .chip { background:var(--chip); color:var(--chip-text); padding:2px 10px; border-radius:99px; font-size:13px; }
+  .notes { margin:6px 0 0; white-space:pre-wrap; }
+  .empty { color:var(--muted); text-align:center; padding:32px 0; }
+
+  label { display:block; font-size:13px; color:var(--muted); }
+  input, select, textarea { display:block; width:100%; margin-top:4px; padding:8px 10px; font:inherit; color:var(--text); background:var(--bg); border:1px solid var(--border); border-radius:8px; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--accent); outline-offset:-1px; }
+  .inline input, .inline select { width:auto; }
+  fieldset { border:1px solid var(--border); border-radius:8px; padding:10px 12px; margin:0; }
+  legend { font-size:13px; color:var(--muted); padding:0 6px; }
+  .checks { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:6px; }
+  label.check { display:flex; align-items:center; gap:8px; color:var(--text); font-size:15px; }
+  label.check input { width:auto; margin:0; }
+
+  button { font:inherit; padding:8px 14px; border-radius:8px; border:1px solid var(--border); background:var(--card); color:var(--text); cursor:pointer; }
+  button:hover { border-color:var(--muted); }
+  button.primary { background:var(--accent); color:var(--accent-text); border-color:var(--accent); font-weight:600; }
+  button.danger { color:var(--danger); }
+  button.small { padding:3px 10px; font-size:13px; }
+
+  .tablewrap { overflow-x:auto; border:1px solid var(--border); border-radius:12px; background:var(--card); margin-bottom:12px; }
+  table { border-collapse:collapse; width:100%; font-size:14px; }
+  th, td { text-align:left; padding:8px 12px; border-bottom:1px solid var(--border); white-space:nowrap; }
+  th { color:var(--muted); font-weight:600; font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  tr:last-child td { border-bottom:0; }
+  td select { margin:0; padding:3px 6px; }
+
+  .stats { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:10px; margin-bottom:12px; }
+  .stat { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:12px 16px; }
+  .stat b { display:block; font-size:24px; }
+  .bar { height:8px; border-radius:4px; background:var(--accent); min-width:4px; }
+  .barrow { display:grid; grid-template-columns:minmax(120px,1fr) 2fr 40px; gap:12px; align-items:center; padding:6px 0; }
+  .s2 { color:var(--ok); } .s4 { color:var(--warn); } .s5 { color:var(--danger); }
+
+  .auth { max-width:400px; margin:48px auto 0; }
+  .auth .subtabs { justify-content:center; }
+  footer { max-width:860px; margin:0 auto; padding:0 16px 32px; }
+  footer details { font-size:13px; color:var(--muted); }
+  footer summary { cursor:pointer; }
+
+  #toast { position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:10px 18px; border-radius:10px; font-size:14px; opacity:0; pointer-events:none; transition:opacity .2s; max-width:90vw; z-index:10; }
+  #toast.show { opacity:1; }
+  #toast.err { background:var(--danger); color:#fff; }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <span class="brand">Symptom Tracker</span>
+    <span id="who" class="muted" hidden></span>
+    <span id="roleBadge" class="badge" hidden></span>
+    <button id="logoutBtn" class="small" hidden>Log out</button>
+  </div>
+</header>
+
+<main>
+  <!-- Auth -->
+  <section id="auth" class="auth" hidden>
+    <div class="subtabs">
+      <button class="active" data-auth="login">Sign in</button>
+      <button data-auth="register">Create account</button>
+    </div>
+    <form id="loginForm" class="card stack">
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Password<input name="password" type="password" required autocomplete="current-password"></label>
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+    <form id="registerForm" class="card stack" hidden>
+      <label>Email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Username<input name="username" required autocomplete="username"></label>
+      <label>Country (optional)<input name="country" autocomplete="country-name"></label>
+      <label>Password (min. 8 characters)<input name="password" type="password" required minlength="8" autocomplete="new-password"></label>
+      <button class="primary" type="submit">Create account</button>
+    </form>
+  </section>
+
+  <!-- App -->
+  <section id="app" hidden>
+    <nav class="tabs" id="tabs"></nav>
+    <div id="view"></div>
+  </section>
+</main>
+
+<footer>
+  <details>
+    <summary>Server settings</summary>
+    <form id="settingsForm" class="inline" style="margin-top:8px">
+      <label>API server URL (leave empty if this page is served by the API itself)
+        <input id="apiBase" placeholder="https://yourname.pythonanywhere.com" style="min-width:300px">
+      </label>
+      <button type="submit">Save</button>
+    </form>
+  </details>
+</footer>
+
+<div id="toast"></div>
+
+<script>
+"use strict";
+
+// ---------- small utilities ----------
+const $ = (sel, el = document) => el.querySelector(sel);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const fmt = d => { const x = new Date(d); return isNaN(x) ? String(d) : x.toLocaleString(); };
+const view = $("#view");
+const state = { token: null, role: null, root: null, reports: [] };
+
+let toastTimer;
+function toast(msg, isError = false) {
+  const t = $("#toast");
+  t.textContent = msg;
+  t.className = "show" + (isError ? " err" : "");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => { t.className = ""; }, 4000);
+}
+
+const guard = fn => async (...args) => {
+  try { await fn(...args); }
+  catch (e) { if (!e.silent) toast(e.message, true); }
+};
+
+function store(key, value) {
+  try { value == null ? localStorage.removeItem(key) : localStorage.setItem(key, value); } catch {}
+}
+function load(key) { try { return localStorage.getItem(key); } catch { return null; } }
+
+function parseJwt(token) {
+  try {
+    let p = token.split(".")[1].replace(/-/g, "+").replace(/_/g, "/");
+    p = p.padEnd(p.length + (4 - p.length % 4) % 4, "=");
+    return JSON.parse(atob(p));
+  } catch { return {}; }
+}
+
+function table(head, rows) {
+  const cell = c => (c && c.html !== undefined) ? c.html : esc(c);
+  return `<div class="tablewrap"><table>
+    <thead><tr>${head.map(h => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+    <tbody>${rows.map(r => `<tr>${r.map(c => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody>
+  </table></div>`;
+}
+
+// ---------- API client ----------
+async function api(path, { method = "GET", body } = {}) {
+  const base = (load("apiBase") || "").replace(/\/$/, "");
+  const url = /^https?:/.test(path) ? path : base + path;
+  const headers = {};
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (state.token) headers["Authorization"] = "Bearer " + state.token;
+
+  let res;
+  try {
+    res = await fetch(url, { method, headers, body: body !== undefined ? JSON.stringify(body) : undefined });
+  } catch {
+    throw new Error("Cannot reach the server. Check the API URL under Server settings.");
+  }
+
+  const text = await res.text();
+  let data;
+  try { data = JSON.parse(text); } catch { data = text; }
+
+  if (!res.ok) {
+    if ((res.status === 401 || res.status === 422) && state.token) {
+      logout("Your session has expired. Please sign in again.");
+      const err = new Error("Session expired");
+      err.silent = true;
+      throw err;
+    }
+    let msg = data && data.error;
+    if (!msg && typeof data === "string" && data && data.length < 200 && !data.trim().startsWith("<")) msg = data;
+    throw new Error(msg || `Request failed (${res.status})`);
+  }
+  return data;
+}
+
+// HATEOAS: follow a link object ({href, method}) returned by the server
+const follow = (l, body) => api(l.href, { method: l.method || "GET", body });
+
+// ---------- session ----------
+function setSession(token) {
+  state.token = token;
+  const claims = parseJwt(token);
+  state.role = claims.role || "user";
+  store("token", token);
+}
+
+function logout(msg) {
+  state.token = null; state.role = null; state.root = null;
+  store("token", null);
+  showAuth();
+  if (msg) toast(msg, true);
+}
+
+function showAuth() {
+  $("#auth").hidden = false;
+  $("#app").hidden = true;
+  for (const id of ["who", "roleBadge", "logoutBtn"]) $("#" + id).hidden = true;
+}
+
+async function enterApp() {
+  try {
+    state.root = await api("/api/");
+  } catch (e) {
+    if (!e.silent) toast(e.message, true);
+    showAuth();
+    return;
+  }
+  $("#auth").hidden = true;
+  $("#app").hidden = false;
+  $("#logoutBtn").hidden = false;
+  $("#roleBadge").hidden = false;
+  $("#roleBadge").textContent = state.role;
+
+  try {
+    const me = await follow(state.root._links.me);
+    $("#who").textContent = me.username;
+    $("#who").hidden = false;
+  } catch {}
+
+  const tabs = [["reports", "Reports"], ["new", "New report"], ["insights", "Insights"], ["profile", "Profile"]];
+  if (state.role === "admin") tabs.push(["admin", "Admin"]);
+  $("#tabs").innerHTML = tabs.map(([k, l]) => `<button data-tab="${k}">${esc(l)}</button>`).join("");
+  go("reports");
+}
+
+// ---------- auth forms ----------
+document.querySelectorAll("[data-auth]").forEach(btn => btn.addEventListener("click", () => {
+  document.querySelectorAll("[data-auth]").forEach(b => b.classList.toggle("active", b === btn));
+  $("#loginForm").hidden = btn.dataset.auth !== "login";
+  $("#registerForm").hidden = btn.dataset.auth !== "register";
+}));
+
+async function doLogin(email, password) {
+  const res = await api("/api/auth/login", { method: "POST", body: { email, password } });
+  setSession(res.token);
+  await enterApp();
+}
+
+$("#loginForm").addEventListener("submit", guard(async e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  try { await doLogin(f.email.value.trim(), f.password.value); }
+  catch (err) { if (err.message === "Unauthorized") throw new Error("Wrong email or password."); throw err; }
+}));
+
+$("#registerForm").addEventListener("submit", guard(async e => {
+  e.preventDefault();
+  const f = e.target.elements;
+  await api("/api/auth/register", { method: "POST", body: {
+    email: f.email.value.trim(), username: f.username.value.trim(),
+    country: f.country.value.trim(), password: f.password.value
+  }});
+  toast("Account created");
+  await doLogin(f.email.value.trim(), f.password.value);
+}));
+
+$("#logoutBtn").addEventListener("click", () => logout());
+
+$("#settingsForm").addEventListener("submit", e => {
+  e.preventDefault();
+  store("apiBase", $("#apiBase").value.trim() || null);
+  toast("Saved");
+});
+$("#apiBase").value = load("apiBase") || "";
+
+// ---------- navigation ----------
+const views = {
+  reports: viewReports,
+  new: () => viewForm(null),
+  insights: viewInsights,
+  profile: viewProfile,
+  admin: viewAdmin,
+};
+
+async function go(tab) {
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("active", b.dataset.tab === tab));
+  view.innerHTML = '<p class="empty">Loading…</p>';
+  try { await views[tab](); }
+  catch (e) { if (!e.silent) view.innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+}
+$("#tabs").addEventListener("click", e => {
+  const b = e.target.closest("[data-tab]");
+  if (b) go(b.dataset.tab);
+});
+
+// ---------- reports ----------
+function reportCard(r) {
+  const l = r._links || {};
+  return `<article class="card" data-id="${r.id}">
+    <div class="row">
+      <strong>Report #${r.id}${state.role === "admin" ? ` <span class="muted">· user #${r.user_id}</span>` : ""}</strong>
+      <span class="muted">${esc(fmt(r.created_at))}</span>
+    </div>
+    <div class="chips">${r.symptoms.map(s => `<span class="chip">${esc(s)}</span>`).join("")}</div>
+    ${r.notes ? `<p class="notes">${esc(r.notes)}</p>` : ""}
+    <div class="actions">
+      ${l.update ? '<button class="small" data-act="edit">Edit</button>' : ""}
+      ${l.delete ? '<button class="small danger" data-act="delete">Delete</button>' : ""}
+    </div>
+  </article>`;
+}
+
+async function viewReports() {
+  const data = await follow(state.root._links.reports);
+  state.reports = data.reports;
+  view.innerHTML = `
+    <div class="head"><h2>${state.role === "admin" ? "All reports" : "My reports"}</h2>
+      ${data._links.create ? '<button class="primary" id="newBtn">New report</button>' : ""}</div>
+    ${data.reports.length ? data.reports.map(reportCard).join("") : '<p class="empty">No reports yet.</p>'}`;
+
+  const nb = $("#newBtn");
+  if (nb) nb.addEventListener("click", () => go("new"));
+
+  view.querySelectorAll("[data-act]").forEach(btn => btn.addEventListener("click", guard(async () => {
+    const id = Number(btn.closest("[data-id]").dataset.id);
+    const report = state.reports.find(r => r.id === id);
+    if (btn.dataset.act === "edit") return viewForm(report);
+    if (!confirm("Delete this report?")) return;
+    await follow(report._links.delete);
+    toast("Report deleted");
+    await viewReports();
+  })));
+}
+
+async function viewForm(report) {
+  const { symptoms } = await follow(state.root._links.symptoms);
+  const selected = new Set(report ? report.symptoms : []);
+  view.innerHTML = `
+    <div class="head"><h2>${report ? "Edit report #" + report.id : "New report"}</h2></div>
+    <form id="rform" class="card stack">
+      <fieldset><legend>Symptoms</legend>
+        <div class="checks">${symptoms.map(s => `<label class="check">
+          <input type="checkbox" value="${esc(s.name)}" ${selected.has(s.name) ? "checked" : ""}> ${esc(s.name)}</label>`).join("")}</div>
+      </fieldset>
+      <label>Notes<textarea name="notes" rows="4">${esc(report ? report.notes || "" : "")}</textarea></label>
+      <div class="actions">
+        <button class="primary" type="submit">${report ? "Save changes" : "Submit report"}</button>
+        <button type="button" id="cancel">Cancel</button>
+      </div>
+    </form>`;
+
+  $("#cancel").addEventListener("click", () => go("reports"));
+  $("#rform").addEventListener("submit", guard(async e => {
+    e.preventDefault();
+    const names = [...view.querySelectorAll("input[type=checkbox]:checked")].map(i => i.value);
+    if (!names.length) throw new Error("Pick at least one symptom.");
+    const body = { symptoms: names, notes: e.target.elements.notes.value };
+    if (report) await follow(report._links.update, body);
+    else await follow({ ...state.root._links.reports, method: "POST" }, body);
+    toast(report ? "Report updated" : "Report submitted");
+    go("reports");
+  }));
+}
+
+// ---------- insights ----------
+async function viewInsights() {
+  view.innerHTML = `
+    <div class="head"><h2>Common symptom combinations</h2></div>
+    <form id="pform" class="inline">
+      <label>Min. symptoms per report<input type="number" name="min" min="1" max="10" value="2"></label>
+      <button type="submit">Update</button>
+    </form>
+    <div id="pout"></div>`;
+
+  const render = guard(async () => {
+    const min = $("#pform").elements.min.value || 2;
+    const d = await api(state.root._links.patterns.href + "?min_size=" + encodeURIComponent(min));
+    const max = Math.max(1, ...d.patterns.map(p => p.occurrences));
+    $("#pout").innerHTML = d.patterns.length
+      ? `<div class="card">${d.patterns.map(p => `
+          <div class="barrow">
+            <span>${esc(p.combo)}</span>
+            <div><div class="bar" style="width:${Math.round(p.occurrences / max * 100)}%"></div></div>
+            <span class="muted">${p.occurrences}</span>
+          </div>`).join("")}</div>`
+      : '<p class="empty">Not enough data yet.</p>';
+  });
+  $("#pform").addEventListener("submit", e => { e.preventDefault(); render(); });
+  await render();
+}
+
+// ---------- profile ----------
+async function viewProfile() {
+  const me = await follow(state.root._links.me);
+  view.innerHTML = `
+    <div class="head"><h2>Profile</h2></div>
+    <form id="profForm" class="card stack">
+      <label>Username<input name="username" value="${esc(me.username)}" required></label>
+      <label>Email<input name="email" type="email" value="${esc(me.email)}" required></label>
+      <label>Country<input name="country" value="${esc(me.country || "")}"></label>
+      <p class="muted">Member since ${esc(fmt(me.created_at))}</p>
+      <div class="actions">
+        ${me._links.update ? '<button class="primary" type="submit">Save changes</button>' : ""}
+        ${me._links.delete ? '<button class="danger" type="button" id="delAcc">Delete account</button>' : ""}
+      </div>
+    </form>`;
+
+  $("#profForm").addEventListener("submit", guard(async e => {
+    e.preventDefault();
+    const f = e.target.elements;
+    const updated = await follow(me._links.update, {
+      username: f.username.value.trim(), email: f.email.value.trim(), country: f.country.value.trim()
+    });
+    $("#who").textContent = updated.username;
+    toast("Profile saved");
+  }));
+
+  const del = $("#delAcc");
+  if (del) del.addEventListener("click", guard(async () => {
+    if (!confirm("Delete your account and all your reports? This cannot be undone.")) return;
+    await follow(me._links.delete);
+    logout("Account deleted");
+  }));
+}
+
+// ---------- admin ----------
+async function viewAdmin() {
+  view.innerHTML = `
+    <div class="subtabs" id="subtabs">
+      <button data-sub="usage">Usage</button>
+      <button data-sub="segments">Segments</button>
+      <button data-sub="users">Users</button>
+      <button data-sub="activity">Activity</button>
+    </div>
+    <div id="sub"></div>`;
+  $("#subtabs").addEventListener("click", e => {
+    const b = e.target.closest("[data-sub]");
+    if (b) openSub(b.dataset.sub);
+  });
+  await openSub("usage");
+}
+
+async function openSub(name) {
+  document.querySelectorAll("#subtabs button").forEach(b => b.classList.toggle("active", b.dataset.sub === name));
+  $("#sub").innerHTML = '<p class="empty">Loading…</p>';
+  try { await adminViews[name](); }
+  catch (e) { if (!e.silent) $("#sub").innerHTML = `<p class="empty">${esc(e.message)}</p>`; }
+}
+
+const adminViews = {
+  async usage() {
+    const d = await follow(state.root._links.usage);
+    $("#sub").innerHTML = `
+      <div class="stats">
+        <div class="stat"><span class="muted">Total requests</span><b>${d.totals.total_requests}</b></div>
+        <div class="stat"><span class="muted">Avg. response</span><b>${Math.round(d.totals.avg_duration_ms)} ms</b></div>
+      </div>
+      <h3>Per endpoint</h3>
+      ${table(["Method", "Endpoint", "Requests", "Avg ms"],
+        d.per_endpoint.map(r => [r.method, r.endpoint, r.requests, Math.round(r.avg_duration_ms)]))}
+      <h3>Most active users</h3>
+      ${table(["User", "Requests"], d.per_user.map(r => ["#" + r.user_id, r.requests]))}`;
+  },
+
+  async segments() {
+    $("#sub").innerHTML = `
+      <form id="segForm" class="inline">
+        <label>Group by<select name="by"><option value="role">Role</option><option value="country">Country</option></select></label>
+      </form><div id="segOut"></div>`;
+    const render = guard(async () => {
+      const by = $("#segForm").elements.by.value;
+      const d = await api(state.root._links.segments.href + "?by=" + encodeURIComponent(by));
+      const max = Math.max(1, ...d.segments.map(s => s.users));
+      $("#segOut").innerHTML = `<div class="card">${d.segments.map(s => `
+        <div class="barrow"><span>${esc(s.segment)}</span>
+          <div><div class="bar" style="width:${Math.round(s.users / max * 100)}%"></div></div>
+          <span class="muted">${s.users}</span></div>`).join("")}</div>`;
+    });
+    $("#segForm").elements.by.addEventListener("change", render);
+    await render();
+  },
+
+  async users() {
+    $("#sub").innerHTML = `
+      <form id="uForm" class="inline">
+        <label>Role<select name="role"><option value="">All</option><option>user</option><option>admin</option></select></label>
+        <label>Country<input name="country" placeholder="any"></label>
+        <button type="submit">Filter</button>
+      </form><div id="uOut"></div>`;
+
+    const render = guard(async () => {
+      const f = $("#uForm").elements;
+      const q = new URLSearchParams();
+      if (f.role.value) q.set("role", f.role.value);
+      if (f.country.value.trim()) q.set("country", f.country.value.trim());
+      const d = await api(state.root._links.users.href + (q.toString() ? "?" + q : ""));
+      const users = d.users;
+
+      $("#uOut").innerHTML = table(
+        ["ID", "Username", "Email", "Country", "Role", ""],
+        users.map(u => [
+          u.id, u.username, u.email, u.country || "—",
+          { html: u._links.update
+              ? `<select data-role="${u.id}"><option${u.role === "user" ? " selected" : ""}>user</option><option${u.role === "admin" ? " selected" : ""}>admin</option></select>`
+              : esc(u.role) },
+          { html: u._links.delete ? `<button class="small danger" data-del="${u.id}">Delete</button>` : "" },
+        ])
+      );
+
+      $("#uOut").querySelectorAll("[data-role]").forEach(sel => sel.addEventListener("change", guard(async () => {
+        const u = users.find(x => x.id === Number(sel.dataset.role));
+        await follow(u._links.update, { role: sel.value });
+        toast(`${u.username} is now ${sel.value}`);
+      })));
+      $("#uOut").querySelectorAll("[data-del]").forEach(btn => btn.addEventListener("click", guard(async () => {
+        const u = users.find(x => x.id === Number(btn.dataset.del));
+        if (!confirm(`Delete user ${u.username} and all their reports?`)) return;
+        await follow(u._links.delete);
+        toast("User deleted");
+        await render();
+      })));
+    });
+    $("#uForm").addEventListener("submit", e => { e.preventDefault(); render(); });
+    await render();
+  },
+
+  async activity() {
+    const d = await follow(state.root._links.activity);
+    $("#sub").innerHTML = table(
+      ["Time", "User", "Method", "Path", "Status", "ms"],
+      d.activity.map(a => [
+        fmt(a.created_at), a.user_id ? "#" + a.user_id : "—", a.method, a.path,
+        { html: `<span class="s${String(a.status_code)[0]}">${a.status_code}</span>` }, a.duration_ms,
+      ])
+    );
+  },
+};
+
+// ---------- boot ----------
+(async function init() {
+  const t = load("token");
+  if (t) {
+    const c = parseJwt(t);
+    if (!c.exp || c.exp * 1000 > Date.now()) { setSession(t); await enterApp(); return; }
+    store("token", null);
+  }
+  showAuth();
+})();
+</script>
+</body>
+</html>
