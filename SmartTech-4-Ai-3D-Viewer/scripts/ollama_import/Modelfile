@@ -1,0 +1,8 @@
+# Fallback when the Ollama registry is unreachable: build qwen2.5vl:3b from Hugging Face GGUF files.
+# 1) python -c "from huggingface_hub import hf_hub_download as d; [d('ggml-org/Qwen2.5-VL-3B-Instruct-GGUF', f, local_dir='models/ollama-import') for f in ['Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf','mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf']]"
+# 2) ollama create qwen2.5vl:3b -f scripts/ollama_import/Modelfile
+# Paths are relative to this file.
+FROM ../../models/ollama-import/Qwen2.5-VL-3B-Instruct-Q4_K_M.gguf
+FROM ../../models/ollama-import/mmproj-Qwen2.5-VL-3B-Instruct-Q8_0.gguf
+PARAMETER temperature 0
+PARAMETER num_ctx 8192

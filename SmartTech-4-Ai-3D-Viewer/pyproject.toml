@@ -1,0 +1,56 @@
+[project]
+name = "recon3d"
+version = "0.1.0"
+description = "AI-powered 3D reconstruction viewer for DICOM volumes (Smart Technology assignment)"
+requires-python = ">=3.11,<3.12"
+readme = "README.md"
+dependencies = [
+    # --- core imaging / numerics ---
+    "numpy>=1.26,<2.4",
+    "scipy>=1.12",
+    "scikit-image>=0.22",
+    "pydicom>=2.4",
+    # many scanners store JPEG-lossless compressed pixels; these small decoders read them
+    "pylibjpeg>=2.0",
+    "pylibjpeg-libjpeg>=2.1",
+    "trimesh>=4.0",
+    "pillow>=10.0",
+    # --- app / visualisation ---
+    "streamlit>=1.38",
+    "streamlit-image-coordinates>=0.1.9",
+    "plotly>=5.20",
+    "matplotlib>=3.8",
+    # --- config / validation ---
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "psutil>=5.9",
+    # --- LLM backends (both are thin HTTP clients, a few MB) ---
+    "ollama>=0.4",
+    "anthropic>=0.40",
+    # --- deep learning: macOS arm64 wheels on PyPI are CPU/MPS only (no CUDA) ---
+    "torch>=2.5.1",
+    "torchvision>=0.20",
+    # SAM2 runtime deps (the sam2 package itself is installed from git by scripts/setup.sh)
+    "hydra-core>=1.3.2",
+    "iopath>=0.1.10",
+    "tqdm>=4.66",
+    # TripoSR runtime deps (TripoSR source is vendored into third_party/ by scripts/setup.sh)
+    "omegaconf>=2.3",
+    "einops>=0.7",
+    "transformers>=4.40,<5",
+    "huggingface-hub>=0.23",
+    # --- deliverables ---
+    "python-pptx>=1.0",
+    "pytest>=8.0",
+]
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["recon3d", "recon3d.llm"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
