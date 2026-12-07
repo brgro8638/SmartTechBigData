@@ -15,3 +15,8 @@ Den har adaptiv framerate basert på mengden bevegelse, og kan tracke ROI vha en
 Merk at framerate i video kilden (eks. webcam) kan sette et tak på framerate som er lavere enn målet på 30 fps ved mye bevegelse.
 
 Oppgave 2b. Telestration (Valeriya)
+Denne løsningen lar brukeren tegne og legge til annotasjoner direkte på en videostrøm fra webkameraet.
+Applikasjonen er utviklet i Python med PyQt6 og OpenCV, og inneholder diverse tegneverktøy, fargevalg og mulighet for å angre, slette og lagre annotasjoner.
+Shi-Tomasi benyttes for å identifisere karakteristiske punkter, og Lucas-Kanade Optical Flow brukes til å beregne bevegelsen mellom videobildene.
+Affin transformasjon og RANSAC benyttes for å oppdatere annotasjonenes posisjon slik at de følger motivet ved kamerabevegelse. Tracking kan aktiveres og deaktiveres via GUI.
+Løsningen fungerer godt ved moderate kamerabevegelser, men har begrensninger ved raske kamerabevegelser, dårlig belysning og objekter som beveger seg uavhengig av bakgrunnen.
