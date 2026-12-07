@@ -9,6 +9,7 @@ Denne løsningen sammenligner komprimering vha DCT og FFT. Den benyttet standard
 Etter quantization ble koeffisientene komprimert med Huffman, og resultatene sammenlignet. Diverse parametere kan justeres via GUI.
 
 Oppgave 2. Lossy Compression (Valeriya)
+
 Denne løsningen demonstrerer tapsbasert bildekomprimering vha DCT og kvantisering. Bildet konverteres til gråtoner og deles inn i blokker på 8x8 piksler. Det benyttes tre
 forskjellige frekvensmasker for å fjerne henholdsvis høye frekvenser, lave frekvenser og en kombinasjon av disse (beholder mellomfrekvensene). Bildene rekonstrueres vha invers
 DCT, og resultatene visualiseres og sammenlignes med originalbildet i en webapplikasjon (Streamlit). PSNR benyttes for å evaluere bildekvaliteten i de tre scenarioene. 
