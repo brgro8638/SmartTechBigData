@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ROI Stream</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #000; color: #ddd; font: 14px system-ui, sans-serif; }
+  body { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+  video { width: 100%; max-height: 90vh; background: #111; }
+  #stats { padding: 8px; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<video id="v" autoplay muted playsinline></video>
+<div id="stats">connecting…</div>
+<script>
+(async () => {
+  const video = document.getElementById('v'), stats = document.getElementById('stats');
+  const pc = new RTCPeerConnection({ iceServers: [] });           // LAN only, no STUN needed
+  const tr = pc.addTransceiver('video', { direction: 'recvonly' });
+  try {                                                            // prefer H.264
+    const codecs = RTCRtpReceiver.getCapabilities('video').codecs;
+    tr.setCodecPreferences([...codecs.filter(c => c.mimeType === 'video/H264'),
+                            ...codecs.filter(c => c.mimeType !== 'video/H264')]);
+  } catch (e) {}
+  pc.ontrack = e => { video.srcObject = new MediaStream([e.track]); video.play().catch(() => {}); };
+
+  await pc.setLocalDescription(await pc.createOffer());
+  await new Promise(res => {                                       // wait for ICE candidates
+    if (pc.iceGatheringState === 'complete') return res();
+    pc.addEventListener('icegatheringstatechange', () => pc.iceGatheringState === 'complete' && res());
+    setTimeout(res, 2000);
+  });
+  const r = await fetch('/offer', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify(pc.localDescription) });
+  await pc.setRemoteDescription(await r.json());
+
+  let last = null;                                                 // received-fps readout
+  setInterval(async () => {
+    const rep = await pc.getStats(); let inb, codec = '';
+    rep.forEach(s => { if (s.type === 'inbound-rtp' && s.kind === 'video') inb = s; });
+    if (!inb) return;
+    if (inb.codecId) { const c = rep.get(inb.codecId); if (c) codec = c.mimeType.replace('video/', ''); }
+    const now = performance.now();
+    if (last) {
+      const fps = (inb.framesDecoded - last.f) / ((now - last.t) / 1000);
+      const kbps = ((inb.bytesReceived - last.b) * 8) / (now - last.t);
+      stats.textContent = `${codec} · ${inb.frameWidth}×${inb.frameHeight} · ${fps.toFixed(1)} fps received · ${kbps.toFixed(0)} kbit/s`;
+    }
+    last = { t: now, f: inb.framesDecoded, b: inb.bytesReceived };
+  }, 1000);
+})().catch(e => document.getElementById('stats').textContent = 'error: ' + e);
+</script>
+</body>
+</html>
