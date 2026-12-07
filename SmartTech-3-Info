@@ -1,7 +1,17 @@
 Generelt om våre løsninger på Smart Tech oblig 3
 
-Oppgave 1. ImageRTC + Segmentation
+Navn i parentes indikerer hvilket gruppemedlem som hadde hovedansvar for oppgaven, men alle løsningene (og relatert teori) ble diskutert og gjennomgått i fellesskap.
+Oppgave 1 og 2b ble også presentert for faglærer (Arthur) via Teams. 
 
-Oppgave 2a. VideoRTC + Tracking & Adaptive Framerate
+Oppgave 1. ImageRTC + Segmentation (Tarjei)
 
-Oppgave 2b. Telestration
+Denne løsningen streamer dicom-bilder med WebRTC over lokalt nettverk (litt forenklet for å slippe fullt oppsett med STUN/TURN og signaling server). 
+Diverse filter og segmentering med OpenCV.
+
+Oppgave 2a. VideoRTC + Tracking & Adaptive Framerate (Tarjei)
+
+Denne løsningen ble i likhet med oppgave 1 utviklet for å streame over lokalt nettverk via WebRTC, av samme grunn som nevnt over.
+Den har adaptiv framerate basert på mengden bevegelse, og kan tracke ROI vha en enkel centroid tracker.
+Merk at framerate i video kilden (eks. webcam) kan sette et tak på framerate som er lavere enn målet på 30 fps ved mye bevegelse.
+
+Oppgave 2b. Telestration (Valeriya)
