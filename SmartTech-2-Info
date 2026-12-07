@@ -1,13 +1,31 @@
 Generelt om våre løsninger på Smart Tech oblig 2
 
-Oppgave 1. DCT v FFT Compression 
+Navn i parentes indikerer hvilket gruppemedlem som hadde hovedansvar for oppgaven, men alle løsningene (og relatert teori) ble diskutert og gjennomgått i fellesskap.
+Oppgave 1, 2 og 5 ble også presentert for faglærer (Arthur) via Teams. 
 
-Oppgave 2. 
+Oppgave 1. DCT v FFT Compression (Tarjei)
 
-Oppgave 3. Gaussian & Laplacian Pyramid
+Denne løsningen sammenligner komprimering vha DCT og FFT. Den benyttet standard JPEG luminance quantization table for quantization. 
+Etter quantization ble koeffisientene komprimert med Huffman, og resultatene sammenlignet. Diverse parametere kan justeres via GUI.
 
-Oppgave 4.
+Oppgave 2. Lossy Compression (Valeriya)
 
-Oppgave 5. Wavelet Steganography
+Oppgave 3. Gaussian & Laplacian Pyramid (Tarjei)
 
-Oppgave 6. Video Codec
+Denne løsningen lar brukeren laste opp et bilde og bygge både en gaussian og en laplacian pyramide. 
+Deretter kan bildet rekonstrueres vha disse, og resultatet vises (inkl. info om kvaliteten på rekonstruksjonen, ved MSE).
+
+Oppgave 4. Multi-Resolution Analysis GUI
+
+Denne oppgaven rakk vi dessverre ikke.
+
+Oppgave 5. Wavelet Steganography (Tarjei)
+
+Denne løsningen henter ut den blå kanalen fra en RGB/BGR bilde, og transformerer denne til frekvensdomenet med Wavelets (man kan velge mellom forskjellige wavelets i GUI, eks. Haar).
+Et tilfeldig utvalg (basert på et gitt seed) koeffisienter overskrives med positive/negative verdier for å lagre bits. Deretter kjøres en invers transformasjon og kanalen puttes tilbake i bildet.
+Gitt seed (key) kan man lese ut dataene fra bildet (en header er også skrevet inn, for å angi lengde på melding etc.)
+Checksum via zlib brukes også for å kontrollere at dataene er i god behold.
+
+Oppgave 6. Video Codec (Tarjei)
+
+Enkel video encoder som komprimerer video vha I/D/P frames. Valg av frames skjer automatisk basert på bl.a threshold av mengden bevegelse / pikseldifferens.
