@@ -1,0 +1,26 @@
+# secrets
+.env
+# environments / caches / tools (large, machine-specific)
+.venv/
+.cache/
+.tools/
+models/
+third_party/
+# data (may contain patient data) and large generated outputs
+data/
+outputs/
+*.stl
+*.obj
+*.ply
+# python
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+*.egg-info/
+# Office lock files
+~$*
+# local editor/tool config
+.claude/
+# generated slide deck (kept out of the repository)
+docs/*.pptx

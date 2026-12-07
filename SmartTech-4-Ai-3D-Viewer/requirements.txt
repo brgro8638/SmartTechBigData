@@ -1,0 +1,33 @@
+# Python 3.11. Install with:  pip install -r requirements.txt
+# Then SAM2 (needs torch first, so it is a separate step - see README):
+#   pip install --no-build-isolation "SAM-2 @ git+https://github.com/facebookresearch/sam2.git"
+# Same list as pyproject.toml; -e . makes the recon3d package importable.
+numpy>=1.26,<2.4
+scipy>=1.12
+scikit-image>=0.22
+pydicom>=2.4
+pylibjpeg>=2.0
+pylibjpeg-libjpeg>=2.1
+trimesh>=4.0
+pillow>=10.0
+streamlit>=1.38
+streamlit-image-coordinates>=0.1.9
+plotly>=5.20
+matplotlib>=3.8
+pydantic>=2.6
+python-dotenv>=1.0
+psutil>=5.9
+ollama>=0.4
+anthropic>=0.40
+torch>=2.5.1
+torchvision>=0.20
+hydra-core>=1.3.2
+iopath>=0.1.10
+tqdm>=4.66
+omegaconf>=2.3
+einops>=0.7
+transformers>=4.40,<5
+huggingface-hub>=0.23
+python-pptx>=1.0
+pytest>=8.0
+-e .

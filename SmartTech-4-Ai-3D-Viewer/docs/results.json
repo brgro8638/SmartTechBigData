@@ -1,0 +1,418 @@
+{
+  "phantom_classical": {
+    "sphere": {
+      "truth_ml": 33.510321638291124,
+      "midpoint threshold": {
+        "lo": 200.0,
+        "voxel_ml": 33.619200000000006,
+        "mesh_ml": 33.555733333333336,
+        "err_voxel_pct": 0.324909927407174,
+        "err_mesh_pct": 0.13551554512780759,
+        "seconds": 0.050727542000458925
+      },
+      "narrow seed range": {
+        "lo": 376.0,
+        "voxel_ml": 30.494400000000002,
+        "mesh_ml": 30.428466666666672,
+        "err_voxel_pct": -8.999978188346986,
+        "err_mesh_pct": -9.196733486744332,
+        "seconds": 0.050345208001090214
+      }
+    },
+    "ellipsoid": {
+      "truth_ml": 54.28672105403163,
+      "midpoint threshold": {
+        "lo": 40.0,
+        "voxel_ml": 54.241600000000005,
+        "mesh_ml": 54.14560000000001,
+        "err_voxel_pct": -0.08311618966029709,
+        "err_mesh_pct": -0.2599550153179522,
+        "seconds": 0.05293541699938942
+      },
+      "narrow seed range": {
+        "lo": 56.0,
+        "voxel_ml": 52.408,
+        "mesh_ml": 52.32853333333335,
+        "err_voxel_pct": -3.460737759721639,
+        "err_mesh_pct": -3.607121009849347,
+        "seconds": 0.05275499999879685
+      }
+    }
+  },
+  "mra": {
+    "shape": [
+      69,
+      320,
+      320
+    ],
+    "spacing": [
+      0.6000022888183594,
+      1.0,
+      1.0
+    ],
+    "warnings": [
+      "Non-uniform slice gaps (0.60-1.20 mm); using median 0.60 mm. Missing slices make voxel-count volumes slightly too small.",
+      "SliceThickness tag (1.20 mm) differs from position-derived spacing (0.60 mm): overlapping reconstruction. Spacing from positions is used for volumes.",
+      "Analysis grid downsampled in-plane x2."
+    ],
+    "seed": [
+      6,
+      159,
+      141
+    ],
+    "lo": 2000,
+    "conn": 26,
+    "voxel_ml": 2.911811107635498,
+    "mesh_ml": 2.7430104637145996,
+    "seconds": 0.3626637080014916,
+    "sweep": [
+      {
+        "lo": 1800,
+        "conn": 6,
+        "voxel_ml": 83.80471968841553,
+        "mesh_ml": 83.37914306497574
+      },
+      {
+        "lo": 1800,
+        "conn": 26,
+        "voxel_ml": 85.3365255317688,
+        "mesh_ml": 84.76152333831787
+      },
+      {
+        "lo": 2000,
+        "conn": 6,
+        "voxel_ml": 2.8296107940673827,
+        "mesh_ml": 2.6816602296829224
+      },
+      {
+        "lo": 2000,
+        "conn": 26,
+        "voxel_ml": 2.911811107635498,
+        "mesh_ml": 2.7430104637145996
+      },
+      {
+        "lo": 2200,
+        "conn": 6,
+        "voxel_ml": 1.4148053970336913,
+        "mesh_ml": 1.337580102443695
+      },
+      {
+        "lo": 2200,
+        "conn": 26,
+        "voxel_ml": 1.420805419921875,
+        "mesh_ml": 1.3411801161766053
+      },
+      {
+        "lo": 2500,
+        "conn": 6,
+        "voxel_ml": 0.4062015495300293,
+        "mesh_ml": 0.37295142269134524
+      },
+      {
+        "lo": 2500,
+        "conn": 26,
+        "voxel_ml": 0.8706033210754395,
+        "mesh_ml": 0.7997030506134033
+      }
+    ],
+    "leak_ml": 85.3365255317688,
+    "leak_opened_ml": 4.739418079376221
+  },
+  "ventricles": {
+    "shape": [
+      34,
+      320,
+      320
+    ],
+    "spacing": [
+      4.399999747490497,
+      0.71875,
+      0.71875
+    ],
+    "warnings": [
+      "SliceThickness tag (4.00 mm) differs from position-derived spacing (4.40 mm): gapped reconstruction. Spacing from positions is used for volumes.",
+      "Analysis grid downsampled in-plane x2."
+    ],
+    "seed": [
+      20,
+      157,
+      149
+    ],
+    "lo": 550,
+    "conn": 6,
+    "voxel_ml": 19.243613739387357,
+    "mesh_ml": 18.666354576551868,
+    "leak26_ml": 391.3663693369357,
+    "leak26_opened_ml": 71.82145798764735
+  },
+  "timing_s": {
+    "classical": 10.87810433300001,
+    "llm": 72.75946374999967,
+    "sam2": 277.7228639160003,
+    "partb": 70.4343524169999
+  },
+  "peak_rss_mb_figure_script": 1098.59375,
+  "llm": {
+    "ollama": {
+      "available": true,
+      "model": "qwen2.5vl:3b",
+      "seconds": 68.8576248749996,
+      "retried": true,
+      "error": "Answer still invalid after one retry.",
+      "tokens_in": 3735,
+      "tokens_out": 319,
+      "answer": {
+        "observations": "The mask contour is well-defined and does not show significant spreading into neighboring structures. However, there is a noticeable jump in the area profile on some slices, which could indicate under-segmentation.",
+        "structure_identified": "lateral ventricles",
+        "quality": "good",
+        "issues": [
+          {
+            "kind": "leak",
+            "slices": [
+              2,
+              10,
+              20,
+              30
+            ],
+            "description": "The mask appears to be well-defined and does not show significant spreading into neighboring structures. However, there is a noticeable jump in the area profile on some slices, which could indicate under-segmentation."
+          }
+        ],
+        "suggested_lower": 400.0,
+        "suggested_upper": 450.0,
+        "range_rationale": "The measured volume of 391.37 ml is within the typical range for adult lateral ventricles, which are generally between 7 and 30 ml.",
+        "volume_plausibility": "plausible",
+        "typical_volume_ml_low": 7.0,
+        "typical_volume_ml_high": 30.0,
+        "volume_report": "The measured volume of 391.37 ml is within the typical range for adult lateral ventricles, which are generally between 7 and 30 ml. The mask contour is well-defined and does not show significant spreading into neighboring structures.",
+        "confidence": "high"
+      },
+      "raw": "{\n  \"confidence\": \"high\",\n  \"issues\": [\n    {\n      \"description\": \"The mask appears to be well-defined and does not show significant spreading into neighboring structures. However, there is a noticeable jump in the area profile on some slices, which could indicate under-segmentation.\",\n      \"kind\": \"leak\",\n      \"slices\": [\n        2, 10, 20, 30\n      ]\n    }\n  ],\n  \"observations\": \"The mask contour is well-defined and does not show significant spreading into neighboring structures. However, there is a noticeable jump in the area profile on some slices, which could indicate under-segmentation.\",\n  \"quality\": \"good\",\n  \"range_rationale\": \"The measured volume of 391.37 ml is within the typical range for adult lateral ventricles, which are generally between 7 and 30 ml.\",\n  \"structure_identified\": \"lateral ventricles\",\n  \"suggested_lower\": 400,\n  \"suggested_upper\": 450,\n  \"typical_volume_ml_high\": 30,\n  \"typical_volume_ml_low\": 7,\n  \"volume_plausibility\": \"plausible\",\n  \"volume_report\": \"The measured volume of 391.37 ml is within the typical range for adult lateral ventricles, which are generally between 7 and 30 ml. The mask contour is well-defined and does not show significant spreading into neighboring structures.\"\n}",
+      "auto_checks": [
+        "mask extent (slice, row, col) = 136 x 182 x 155 mm",
+        "mask spans more than 60 % of the field of view in-plane (suspicious for a leak)"
+      ],
+      "audit_flags": [
+        "LLM says 'plausible', but 391.4 ml vs its own range 7-30 ml is 'too_large'.",
+        "LLM rates quality 'good' although the automatic checks report a likely leak.",
+        "Suggested interval [400, 450] excludes the seed value 668; offering the classical seed-statistics interval instead."
+      ],
+      "effective_plausibility": "too_large",
+      "applied_range": [
+        555.8725881576538,
+        672.0857858657837
+      ],
+      "range_source": "classical seed statistics (LLM suggestion rejected)",
+      "before_ml": 391.3663693369357,
+      "after_apply_voxel_ml": 32.322724707546456
+    },
+    "anthropic": {
+      "available": false,
+      "reason": "ANTHROPIC_API_KEY is empty in the project .env."
+    }
+  },
+  "llm_ungrounded_first_try": {
+    "ollama": {
+      "available": true,
+      "model": "qwen2.5vl:3b",
+      "seconds": 35.822770292000314,
+      "retried": false,
+      "error": null,
+      "tokens_in": 3085,
+      "tokens_out": 341,
+      "answer": {
+        "structure_identified": "lateral ventricles (CSF)",
+        "quality": "good",
+        "issues": [
+          {
+            "kind": "leak",
+            "slices": [
+              0,
+              2,
+              10,
+              20,
+              30
+            ],
+            "description": "The segmentation appears to be well-defined and consistent across slices, with no obvious leaks or under-segmentation."
+          },
+          {
+            "kind": "under_segmentation",
+            "slices": [
+              0,
+              2,
+              10,
+              20,
+              30
+            ],
+            "description": "The segmentation includes the lateral ventricles (CSF) as expected."
+          }
+        ],
+        "suggested_lower": 400.0,
+        "suggested_upper": 450.0,
+        "range_rationale": "The measured volume of 391.37 ml is plausible for the lateral ventricles in adults, considering the typical range of 350-500 ml.",
+        "volume_plausibility": "plausible",
+        "typical_volume_ml_low": 350.0,
+        "typical_volume_ml_high": 500.0,
+        "volume_report": "The segmentation appears to be accurate and well-defined, with a measured volume of 391.37 ml, which is within the typical range for the lateral ventricles in adults.",
+        "confidence": "high"
+      },
+      "raw": "{\n  \"confidence\": \"high\",\n  \"issues\": [\n    {\n      \"description\": \"The segmentation appears to be well-defined and consistent across slices, with no obvious leaks or under-segmentation.\",\n      \"kind\": \"leak\",\n      \"slices\": [\n        0,\n        2,\n        10,\n        20,\n        30\n      ]\n    },\n    {\n      \"description\": \"The segmentation includes the lateral ventricles (CSF) as expected.\",\n      \"kind\": \"under_segmentation\",\n      \"slices\": [\n        0,\n        2,\n        10,\n        20,\n        30\n      ]\n    }\n  ],\n  \"quality\": \"good\",\n  \"range_rationale\": \"The measured volume of 391.37 ml is plausible for the lateral ventricles in adults, considering the typical range of 350-500 ml.\",\n  \"structure_identified\": \"lateral ventricles (CSF)\",\n  \"suggested_lower\": 400,\n  \"suggested_upper\": 450,\n  \"typical_volume_ml_high\": 500,\n  \"typical_volume_ml_low\": 350,\n  \"volume_plausibility\": \"plausible\",\n  \"volume_report\": \"The segmentation appears to be accurate and well-defined, with a measured volume of 391.37 ml, which is within the typical range for the lateral ventricles in adults.\"\n}",
+      "after_apply_voxel_ml": null,
+      "note": "suggested range excludes the seed value"
+    }
+  },
+  "sam2": {
+    "phantom_sphere": {
+      "truth_ml": 33.510321638291124,
+      "sam2_voxel_ml": 35.664,
+      "sam2_mesh_ml": 35.59786666666667,
+      "classical_voxel_ml": 33.619200000000006,
+      "dice": 0.9704863516696688,
+      "seconds": 92.87498312499974,
+      "n_slices": 48,
+      "device": "cpu",
+      "peak_rss_mb": 1782.0
+    },
+    "phantom_ellipsoid": {
+      "truth_ml": 54.28672105403163,
+      "sam2_voxel_ml": 55.8,
+      "sam2_mesh_ml": 55.71866666666668,
+      "classical_voxel_ml": 54.241600000000005,
+      "dice": 0.9834244503896709,
+      "seconds": 91.06993416599926,
+      "n_slices": 48,
+      "device": "cpu",
+      "peak_rss_mb": 1782.0
+    },
+    "mra": {
+      "dice": 0.35592802563470544,
+      "dice_seed_slice": 0.6489859594383776,
+      "sam2_voxel_ml": 2.5764098281860353,
+      "classical_voxel_ml": 2.2920087432861327,
+      "seconds": 58.735384124999655,
+      "n_slices": 31,
+      "device": "cpu",
+      "peak_rss_mb": 1782.0,
+      "per_slice": [
+        null,
+        0.22916666666666666,
+        0.3515151515151515,
+        0.44594594594594594,
+        0.5831062670299727,
+        0.563922942206655,
+        0.6489859594383776,
+        0.5549738219895288,
+        0.4635603345280765,
+        0.41168996188055906,
+        0.4111888111888112,
+        0.3333333333333333,
+        0.2833333333333333,
+        0.1708542713567839,
+        0.08290155440414508,
+        0.02666666666666667,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ventricles": {
+      "dice": 0.37932819353256875,
+      "dice_seed_slice": 0.7271742075318341,
+      "sam2_voxel_ml": 67.55722229486555,
+      "classical_voxel_ml": 15.879504557448628,
+      "seconds": 30.547473583000283,
+      "n_slices": 17,
+      "device": "cpu",
+      "peak_rss_mb": 1782.0,
+      "per_slice": [
+        0.12301697745616476,
+        0.07150674936154688,
+        0.12609191036840106,
+        0.3178239083750895,
+        0.07107952021323856,
+        0.48945147679324896,
+        0.4423902277979531,
+        0.5235650956602893,
+        0.5810169491525424,
+        0.5330372015546918,
+        0.7271742075318341,
+        0.5524089738874586,
+        0.0,
+        null,
+        null,
+        null,
+        null
+      ]
+    }
+  },
+  "partb": {
+    "auto_mra_llm": {
+      "raw_plan": {
+        "target_structure": "vessels",
+        "threshold_lower": 1217.0,
+        "threshold_upper": 1450.0,
+        "keep": "largest_component",
+        "min_component_ml": 1000.0,
+        "smoothing_sigma_vox": 1.0,
+        "expected_shape": "vessels",
+        "rationale": "The vessels are bright enough to be isolated by thresholding, and they are a small fraction (< 5 %) of the volume."
+      },
+      "error": null,
+      "guardrail_flags": [
+        "plan selects 45 % of all voxels - that is background, not a structure"
+      ],
+      "rejected": true,
+      "rejected_voxel_ml": 1847.3938472213745
+    },
+    "auto_mra": {
+      "plan": {
+        "target_structure": "brightest class (Otsu)",
+        "threshold_lower": 1626.0,
+        "threshold_upper": 3951.0,
+        "keep": "largest_component",
+        "min_component_ml": 0.0,
+        "smoothing_sigma_vox": 1.0,
+        "expected_shape": "unknown",
+        "rationale": "Classical Otsu threshold (no LLM)."
+      },
+      "plan_source": "otsu (LLM plan rejected by guardrail)",
+      "plan_seconds": 26.963931541999045,
+      "voxel_ml": 113.33743234634399,
+      "mesh_ml": 109.83274037584631,
+      "otsu_lower": 1626.0,
+      "otsu_voxel_ml": 113.33743234634399,
+      "llm_unavailable_reason": null
+    },
+    "triposr_phantom_ellipsoid": {
+      "generated_ml": 21.142169898742136,
+      "ground_truth_ml": 54.241600000000005,
+      "analytic_ml": 54.28672105403163,
+      "error_pct": -61.02222298246708,
+      "seconds": 11.325697916001445,
+      "peak_rss_mb_child": 3398.25,
+      "device": "cpu",
+      "faces": 19482
+    },
+    "triposr_ventricles": {
+      "generated_ml": 0.6520909297285347,
+      "ground_truth_ml": 19.243613739387357,
+      "analytic_ml": null,
+      "error_pct": -96.61139046667805,
+      "seconds": 11.866014749999522,
+      "peak_rss_mb_child": 3415.84375,
+      "device": "cpu",
+      "faces": 6892
+    }
+  }
+}
