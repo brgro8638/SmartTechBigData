@@ -1,6 +1,7 @@
 Generelt om våre løsninger på Smart Tech oblig 1
 
 Navn i parentes indikerer hvilket gruppemedlem som hadde hovedansvar for oppgaven, men alle løsningene (og relatert teori) ble diskutert og gjennomgått i fellesskap.
+Oppgave 3 ble presentert for faglærer (Arthur) på møte for oblig 1 (sammen med flere fra Big Data).
 
 Oppgave 1 
 
@@ -29,4 +30,9 @@ Appen gjør også relevante målinger av komresjonen som demonstreres visuelt, s
 
 Oppgave 6. Compression Pipeline (Tarjei)
 
+Denne WPF-appen komprimerer data med RLE (naiv versjon, ikke PackBits) og en Huffman->CABAC pipeline, og sammenligner resultatene. Det er mulig å vise både codebook og treet fra Huffman visuelt.
+
 Oppgave 7. Simple CABAC for Video (Tarjei)
+
+Denne løsningen er litt forenklet. Den produserer ikke faktisk noen bitstream, men produserer heller statistikk som forteller oss hvor ofte hver enkelt context ble benyttet i en simulert komprimering.
+Dette viste blant annet tydelig forskjell mellom komprimering av surveillance (overvåkning) hvor mye av scenen står stille, og andre videotyper med mer bevegelse.
