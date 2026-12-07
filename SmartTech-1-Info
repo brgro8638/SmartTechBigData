@@ -3,20 +3,30 @@ Generelt om våre løsninger på Smart Tech oblig 1
 Navn i parentes indikerer hvilket gruppemedlem som hadde hovedansvar for oppgaven, men alle løsningene (og relatert teori) ble diskutert og gjennomgått i fellesskap.
 
 Oppgave 1 
+
 Vi lukkast desverre ikkje å oppdrive ein SBC eller tilsvarende komponenter for å utføreoppgaven og har valgt å nedprioritere denne oppgaven.
 
-Oppgave 2a (Valeriya)
+Oppgave 2a. CABAC Presentation (Valeriya)
+
 Det ble spilt inn en presetasjon hvor det ble forklart hva CABAC-algoritmen er, hvordan den fungerer, hvordan den brukes og sammenlignet med Huffman.
 
-Oppgave 2b (Tarjei)
+Oppgave 2b. HuffmanGUI (Tarjei)
 
-Oppgave 3 (Tarjei)
+Denne løsningen har en enkel python GUI der brukeren kan laste inn en csv fil, og utforske innholdet. Brukeren kan sortere rader basert på kolonne-verdi, og eksportere et utvalg av dataene til excel.
+De valgte dataene kan også komprimeres med Huffman, og både komprimerings-ratio (%) og fart (mb/s) vises.
 
-Oppgave 4 (Brede)
+Oppgave 3. Coding (Tarjei)
+
+Denne løsningen (i to versjoner, både JS+HTML og WPF+C#) kan lese inn bildedata og komprimere denne vha RLE (litt mer sofistikert type, kalt PackBits), Huffman, Aritmetisk koding og CABAC.
+Resultatene (komprimerings-ratio og fart) vises for sammenligning. I WPF-versjonen er det inkludert mulighet til å formatere output fra Huffman og aritmetisk koding som henholdsvis bitstream eller float.
+De komprimerte dataene er imidlertid rene byte arrays for alle.
+
+Oppgave 4. Excel Compressor (Brede)
+
 Programmet bygger på python og bruker streamlit for gui. Programmet demonstrerer visuelt den relative tiden lossless kompresjonsmetoder bruker på å komprimere en valgt Excelfil.
 Teorien blei gjennomgått programmatisk i en jupyter-notebook (som også blei brukt av hovedansvarlig Brede for å studere konseptene) før den ble konsolidert i ein fungerande streamlit app, jupyter nb er uansett inkludert i innleveringen dersom den skulle være av interesse. 
 Appen gjør også relevante målinger av komresjonen som demonstreres visuelt, som oppgaveteksten etterspør. 
 
-Oppgave 6 (Tarjei)
+Oppgave 6. Compression Pipeline (Tarjei)
 
-Oppgave 7 (Tarjei)
+Oppgave 7. Simple CABAC for Video (Tarjei)
