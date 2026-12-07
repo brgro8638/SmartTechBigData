@@ -6,7 +6,7 @@ Vi har løyst oppgåva ved å lage ein Streamlit app med python backend som gjø
 Vi har brukt  SAM2 fra Meta, Tripos og Ollamas Qwen2.4-VL for vurdering av terskler og vurdering av segmentering.
 KI-delen brukar SAM2 (Meta) til segmentering, Qwen2.5-VL (via Ollama) til å vurdere resultatet og TripoSR til å lage 3D-modell frå eitt snitt.
 
-Oppgava er hovudsakleg utvikla av Brede men fleire gonger demonstrert og drøfta med Tarjei og Valeriya. 
+Oppgava er hovudsakleg utvikla av Brede men fleire gonger demonstrert og drøfta med Tarjei og Valeriya. Den er også demonstrert for fagansvarlig Prf. Schuchter.
 
 Angåande resultat har vi med vår implementasjon ikkje lukkast i å forbetre resultat med bruk av gen-KI. Drøftingsmessig reknes dette som eit resultat av svake KI-modeller, heller en at applikasjonen av teknologien i seg selv er unyttig. 
 Med større modeller ville vi trolig kunne oppnådd betydelig betre resultat, men måtte då antageligvis også nyttet kraftigere KI-modeller.
