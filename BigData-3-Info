@@ -1,1 +1,14 @@
 Generelt om våre løsninger på Big Data oblig 3.
+
+Oppgave 1.
+
+Oppgave 2. Hidden Markov Models (Valeriya)
+
+Oppgave 3. HATEAOS RestAPI (Tarjei)
+
+Litt forenklet løsning, som oppfyller de fleste kravene til en viss grad. Kopi av kildekoden vi har levert kjører på (https://tarjeim.pythonanywhere.com/).
+Backend bruker Flask+MySQL, brukerautentisering med JWT, passordhashing med bcrypt. 
+Den følger HATEAOS (hypermedia as the engine of application state), som betyr at svar fra server til klienten inneholder lenker (url) knyttet til alle handlingene som er tilgjengelige for
+brukeren gitt deres "state". Dette bidrar til mindre hardcoding på klientsiden, og lar oss endre endpoints og tilhørende url uten at klienten må oppdateres. 
+
+Oppgave 4. Heart Hough (Valeriya)
