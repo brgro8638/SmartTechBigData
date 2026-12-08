@@ -1,1 +1,14 @@
 Generelt om våre løsninger på Big Data oblig 4.
+
+Alle løsningene i denne obligen ble presentert for faglærer (Arthur) på møte via Teams. 
+
+Oppgave 1. Cube AR (Tarjei)
+
+Løsningen har både automatisk og manuell alignment for å orientere den virtuelle kuben (fra .obj) til den reelle kuben (fra .mp4). 
+
+Oppgave 2. Organ 3D Deformation Tool (Tarjei)
+
+Løsningen bruker Three.js (JavaScript bibliotek for WebGL) med XPBD. Den kan testes på (https://tarjeim.github.io/organ3d/) så lenge browseren din støtter WebGL (alle moderne browsers). 
+Alternativt kan den selvsagt kjøres lokalt (les aktuell readme). 
+
+Oppgave 3. Medical AI Image Enhancement (Valeriya)
