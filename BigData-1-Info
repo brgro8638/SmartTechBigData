@@ -1,1 +1,17 @@
 Generelt om våre løsninger på Big Data oblig 1.
+
+Oppgave 1. Clustering
+
+Oppgave 2. Clustering (Harnverhalt)
+
+Oppgave 3. Medical Image Suite
+
+Oppgave 4. Dicom 3D Viewer
+
+Oppgave 5. Watershed vs. Snakes (Tarjei)
+
+Denne løsningen er en WPF-applikasjon som lar brukeren laste opp medisinske bilder (dicom), og segmentere dem med watershed og en basic contour finder (cv2.findContours). 
+Begge algoritmene involverer flere steg med preprosessering. For watershed brukes en grayscale versjon av bildet til å genererer markers som benyttes av algoritmen.
+Vi lyktes dessverre ikke med å implementere en ekte "snakes" (active contours) algoritme. Problemet var å få et stabilt resultat der konturene ikke kollapset til et punkt. 
+
+Oppgave 6. 3D Visualizer
