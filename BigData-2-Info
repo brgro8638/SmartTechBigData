@@ -1,1 +1,24 @@
 Generelt om våre løsninger på Big Data oblig 2.
+
+Oppgave 1.
+
+Oppgave 2.
+
+Oppgave 3. Object Tracking & Counting (Tarjei)
+
+Denne løsningen lar brukeren detektere, tracke og telle objekter i en videostrøm (enten webcam, eller en video brukeren velger fra harddisk). En dropdown meny i GUI lar brukeren velge hva slags
+objekt de er ute etter. Menyen har bare et par alternativer, men løsningen har tilgang til alle de 80 basis-klassene i YOLO (se https://gist.github.com/rcland12/dc48e1963268ff98c8b2c4543e7a9be8).
+For å legge til klasser fra denne listen i løsningen kan man redigere TARGET_CLASSES på linje 18 i app.py. 
+
+Løsningen bruker thresholding av interframe piksel-differens for å bestemme når bevegelse skjer. Denne er block-basert, og blocks med bevegelse vises med oransj outline på video.
+Når det er tilstrekkelig bevegelse (antall blocks med bevegelse), kjøres YOLO for å finne instans av objektet vi ser etter (eks. biler). Disse markeres med fargelagte bokser. 
+Vi knytter features til objektene ved å kjøre cv2.goodFeaturesToTrack (Shi-Tomasi) inne i hver av boksene definert med YOLO. Disse brukes sammen med Lucas-Kanade for å tracke objektet
+fra frame til frame. Med jevne mellomrom (kan settes ved å redigere DETECT_EVERY_N_FRAMES på linje 54 i app.py) kjøres YOLO på nytt, og vi tester overlapp mellom boksene som produseres med de 
+fra Lucas-Kanade vha IOU (intersection over union) for å sørge for kontinuitet for spesifikke objekter. Å kjøre YOLO på nytt hjelper bare å hente inn Lucas-Kanade siden denne kan bli litt feil
+over tid avhengig av hvor mye bevegelse det er i videoen, mm.
+
+Vedlagt med løsningen er det er par eksempelvideoer for enkel testing. cars.mp4 med "car" fra dropdown gir ganske bra resultat. Med "bird" og birds.mp4 kan vi observere en svakhet med løsningen,
+når en fugl flakser voldsomt med vingene som gjør at Shi-Tomasi + Lucas-Kanade "mister" den momentant, og den fanges opp som en ny fugl, som gir feil-telling. Mer robuste features er en åpenbar
+måte løsningen kunne blitt forbedret.
+
+Oppgave 4. Telestration
