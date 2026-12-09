@@ -3,6 +3,18 @@ Generelt om våre løsninger på Big Data oblig 3.
 Oppgave 1.
 
 Oppgave 2. Hidden Markov Models (Valeriya)
+Denne løsningen segmenterer medisinske MR-bilder av hjernen ved hjelp av Gaussian Mixture Model (GMM) og Hidden Markov Models (HMM).
+Applikasjonen er utviklet i Python med Streamlit, OpenCV og scikit-learn, og lar brukeren velge MR-sekvens, MR-snitt, samt justere HMM-styrken.
+
+Gaussian-filter og morfologisk åpning benyttes til forbehandling av bildene. GMM klassifiserer pikslene i tre intensitetsklasser som 
+representerer potensielle områder med hvit substans, grå substans og hjernevæske.
+
+HMM og Viterbi-algoritmen benyttes for å ta hensyn til romlige avhengigheter mellom horisontale og vertikale nabopiksler. Applikasjonen 
+visualiserer segmenteringen med og uten HMM, og beregner prosentandelen av pikslene som endrer klasse.
+
+Resultatene viser at økt HMM-styrke gir mer sammenhengende segmenterte områder. Løsningen har imidlertid begrensninger knyttet til anatomisk 
+nøyaktighet, da strukturer utenfor hjernen også kan bli klassifisert. Ved for høy HMM-styrke kan enkelte anatomiske detaljer forsvinne.
+
 
 Oppgave 3. HATEAOS RestAPI (Tarjei)
 
@@ -11,4 +23,16 @@ Backend bruker Flask+MySQL, brukerautentisering med JWT, passordhashing med bcry
 Den følger HATEAOS (hypermedia as the engine of application state), som betyr at svar fra server til klienten inneholder lenker (url) knyttet til alle handlingene som er tilgjengelige for
 brukeren gitt deres "state". Dette bidrar til mindre hardcoding på klientsiden, og lar oss endre endpoints og tilhørende url uten at klienten må oppdateres. 
 
+
 Oppgave 4. Heart Hough (Valeriya)
+Denne løsningen benytter Hough Transform for å automatisk detektere sentrum av hjertet i medisinske bilder.
+
+Applikasjonen er utviklet i Python med Streamlit og OpenCV. CLAHE benyttes for å forbedre lokal kontrast, Gaussian Blur for å redusere støy og Canny Edge Detection for å identifisere kanter.
+
+HoughCircles benyttes til sirkeldeteksjon, mens et Hough-lignende parametersøk benyttes til ellipsedeteksjon. Resultatene sammenlignes ved hjelp av kantstøtte (edge support) og avstanden 
+mellom de detekterte sentrumspunktene.
+
+Applikasjonen gir en advarsel dersom sirkelens kantstøtte er under 50 %.
+
+Løsningen fungerer godt på de originale bildene, hvor ellipsen gir en bedre visuell tilpasning enn sirkelen. Metoden har imidlertid begrensninger ved bilder med mange kanter, da høy kantstøtte 
+ikke nødvendigvis betyr at den riktig anatomisk struktur er detektert.
