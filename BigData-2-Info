@@ -2,7 +2,18 @@ Generelt om våre løsninger på Big Data oblig 2.
 
 Oppgave 1.
 
-Oppgave 2.
+Oppgave 2. Feature Extraction (Valeriya)
+Denne løsningen demonstrerer feature extraction, feature matching og segmentering av medisinske bilder, video og differensialbilder. Applikasjonen er utviklet i Python med Streamlit og OpenCV, og pydicom 
+benyttes for å lese medisinske DICOM-bilder.
+
+SIFT benyttes for å identifisere karakteristiske nøkkelpunkter, mens BFMatcher og Lowe's ratio test brukes til å finne og filtrere matchende nøkkelpunkter mellom bilder.
+Gaussian Blur og Otsu thresholding benyttes til segmentering, og konturer brukes til å identifisere og markere ROI.
+
+Differensialbilder genereres ved å beregne forskjellen mellom påfølgende videobilder, slik at områder med bevegelse fremheves.
+
+Løsningen ble testet med medisinske DICOM-bilder fra faglærer og en testvideo fra OpenCV. Resultatene viser at differensialbilder reduserer antall nøkkelpunkter i den stillestående bakgrunnen og fremhever 
+objekter i bevegelse.
+Løsningen fungerer godt ved stillestående kamera, men enkelte nøkkelpunkter kan bli feilmatchet, og segmenteringen identifiserer ikke nødvendigvis hele objekter eller anatomiske strukturer.
 
 Oppgave 3. Object Tracking & Counting (Tarjei)
 
