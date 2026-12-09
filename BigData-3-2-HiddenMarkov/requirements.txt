@@ -1,0 +1,9 @@
+streamlit
+numpy
+pydicom
+opencv-python
+matplotlib
+scipy
+scikit-learn
+pylibjpeg
+pylibjpeg-libjpeg
