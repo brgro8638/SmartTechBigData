@@ -66,7 +66,7 @@ If you want to skip this step, the provided source files are already running on:
 https://tarjeim.pythonanywhere.com/
 Log in with "admin@test.no" "adminpass" to view admin features, or create a new account to try the user experience.
 
-1. Create the MySQL database and tables: `users`, `symptoms`, `reports`, `report_symptoms`, `request_log`.
+1. Create the MySQL database (mysql prompt): `CREATE DATABASE symptom_tracker;`, and create tables from schema: `USE symptom_tracker; SOURCE /path/to/schema.sql;`
 2. Install dependencies: `flask`, `flask-jwt-extended`, `flask-bcrypt`, `mysql-connector-python`.
 3. Set your database credentials in `database.py` and a strong `JWT_SECRET_KEY` in `flask_app.py`.
 4. Run `python flask_app.py` or deploy to a WSGI host such as PythonAnywhere. The API serves `index.html` from the `static` folder at `/`.
@@ -76,4 +76,5 @@ Log in with "admin@test.no" "adminpass" to view admin features, or create a new 
 
 - `flask_app.py`: routes, auth, HATEOAS link generation, request logging
 - `database.py`: all SQL, wrapped in a `Database` context manager
+- `schema.sql`: SQL table setup for the database.
 - `index.html`: single-page client
