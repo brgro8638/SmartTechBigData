@@ -1,17 +1,31 @@
 Generelt om våre løsninger på Big Data oblig 1.
 
-Oppgave 1. Clustering
+Oppgave 1. Clustering (Brede)
+Appen er bygget på python og frontend nytter streamlit. 
+Programmet lar brukeren analysere eit av 4 datasett (viner, iris, breast cancer fra scikit-learn) med algorimer for K-means, Meanshift eller Birch. 
+Kvar algoritme har egne ekstraparametre som kan justast, som antal klynger. 
+Ein kan så velge om PCA skal nyttast eller ikkje og samanlikna.
 
-Oppgave 2. Clustering (Harnverhalt)
+Oppgave 2. Clustering (Harnverhalt) (Brede)
+Ein streamlit-app på pythonbackend og ein begynnande implementasjon av ein avalonia-app som desverre ikkje fungerer. 
+I appen kan bruker segmentere organ på eit snittbilde, og ein har fokusert på differensiering av blære som eksempel. 
+Den lar brukeren applisere morfologi i form av opening og closing eller differensialbilde, applisere K-means med valgt antal clusters, segmentert på gråverdi, 4 trekk (gråverdi, lokalsnitt, lokalt STDEV og Sobelgradient eller PCA. 
+Appen rekner ut arealutrekning og gjør DICE samanlikniing.
 
-Oppgave 3. Medical Image Suite
+Oppgave 3. Medical Image Suite (Brede)
+Oppgava implementerer same pipeline i python og Javascrips, i tilleg har den funksjonalitet for å eksportere JSON-instruksjoner i korleis piplinen er kalibrert med de spesifikke parametrene. 
+Appen nalster inn et snitt fra DICOM-bilder gjør normalisering og gausisk smothing, og valgfri PCA. 
+Deretter blri det gjort K-means, thresholding (manuell eller otsu), region growing eller watershed.
 
 Oppgave 4. Dicom 3D Viewer
 
 Oppgave 5. Watershed vs. Snakes (Tarjei)
-
 Denne løsningen er en WPF-applikasjon som lar brukeren laste opp medisinske bilder (dicom), og segmentere dem med watershed og en basic contour finder (cv2.findContours). 
 Begge algoritmene involverer flere steg med preprosessering. For watershed brukes en grayscale versjon av bildet til å genererer markers som benyttes av algoritmen.
 Vi lyktes dessverre ikke med å implementere en ekte "snakes" (active contours) algoritme. Problemet var å få et stabilt resultat der konturene ikke kollapset til et punkt. 
 
-Oppgave 6. 3D Visualizer
+Oppgave 6. 3D Visualizer (Brede)
+Ein streamlit-app på python som gjør Clustering på DICOM-serie(x,y,z og intensitet) og Video (x,y,tid,diffeanse). 
+Dei respektive trekkene blir standardiserte, PCA-analysert avhenigg av brukerval. 
+K-Means, DBSCAN, MeanShift, Birch, Ward og Gassuian mix blir kjørt med gitte paramtere og målt på bl.a klynger, støy, silhoutte, køyretid m.m. 
+Resultat presenteres som 3d punksky.
