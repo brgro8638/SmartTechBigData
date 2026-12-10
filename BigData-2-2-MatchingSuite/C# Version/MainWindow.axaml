@@ -1,0 +1,116 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        x:Class="RoiApp.MainWindow"
+        Title="ROI detection: morphology, segmentation, features"
+        Width="1250" Height="780" MinWidth="900" MinHeight="600">
+
+  <DockPanel>
+
+    <!-- Status bar -->
+    <Border DockPanel.Dock="Bottom" Padding="10,5" BorderThickness="0,1,0,0" BorderBrush="Gray">
+      <TextBlock x:Name="StatusText" Text="Open an image to begin." />
+    </Border>
+
+    <!-- Controls -->
+    <ScrollViewer DockPanel.Dock="Left" Width="370" VerticalScrollBarVisibility="Auto">
+      <StackPanel Margin="10" Spacing="8">
+
+        <Button x:Name="OpenButton" Content="Open image…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        <Button x:Name="QueryButton" Content="Open query image…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+        <Button x:Name="SaveButton" Content="Save current view…" HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" />
+
+        <Expander Header="Preprocessing" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="115,*,52" RowDefinitions="Auto" ColumnSpacing="6" Margin="0,6">
+            <TextBlock Text="Gaussian blur" VerticalAlignment="Center" />
+            <Slider x:Name="BlurSlider" Grid.Column="1" Minimum="0" Maximum="10" Value="2" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="BlurLabel" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+          </Grid>
+        </Expander>
+
+        <Expander Header="Segmentation" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="115,*,52" RowDefinitions="Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="6" Margin="0,6">
+            <TextBlock Text="Method" VerticalAlignment="Center" />
+            <ComboBox x:Name="SegCombo" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="1" Text="Threshold" VerticalAlignment="Center" />
+            <Slider x:Name="ThrSlider" Grid.Row="1" Grid.Column="1" Minimum="0" Maximum="255" Value="127" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="ThrLabel" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+
+            <CheckBox x:Name="InvertCheck" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Content="Invert (dark objects)" />
+          </Grid>
+        </Expander>
+
+        <Expander Header="Morphology" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="115,*,52" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="6" Margin="0,6">
+            <TextBlock Text="Operation" VerticalAlignment="Center" />
+            <ComboBox x:Name="MorphCombo" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="1" Text="Kernel shape" VerticalAlignment="Center" />
+            <ComboBox x:Name="ShapeCombo" Grid.Row="1" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="2" Text="Kernel size" VerticalAlignment="Center" />
+            <Slider x:Name="KSizeSlider" Grid.Row="2" Grid.Column="1" Minimum="0" Maximum="10" Value="2" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="KSizeLabel" Grid.Row="2" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+
+            <TextBlock Grid.Row="3" Text="Iterations" VerticalAlignment="Center" />
+            <Slider x:Name="IterSlider" Grid.Row="3" Grid.Column="1" Minimum="1" Maximum="10" Value="1" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="IterLabel" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+          </Grid>
+        </Expander>
+
+        <Expander Header="Regions of interest" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="115,*,52" RowDefinitions="Auto" ColumnSpacing="6" Margin="0,6">
+            <TextBlock Text="Min. area" VerticalAlignment="Center" />
+            <Slider x:Name="MinAreaSlider" Grid.Column="1" Minimum="0" Maximum="500" Value="20" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="MinAreaLabel" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+          </Grid>
+        </Expander>
+
+        <Expander Header="Features / matching" IsExpanded="True" HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+          <Grid ColumnDefinitions="115,*,52" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="6" ColumnSpacing="6" Margin="0,6">
+            <TextBlock Text="Detector" VerticalAlignment="Center" />
+            <ComboBox x:Name="DetectorCombo" Grid.Column="1" Grid.ColumnSpan="2" HorizontalAlignment="Stretch" />
+
+            <TextBlock Grid.Row="1" Text="Max features" VerticalAlignment="Center" />
+            <Slider x:Name="MaxFeatSlider" Grid.Row="1" Grid.Column="1" Minimum="50" Maximum="2000" Value="500" TickFrequency="50" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="MaxFeatLabel" Grid.Row="1" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+
+            <CheckBox x:Name="RestrictCheck" Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" Content="Only inside ROIs" IsChecked="True" />
+
+            <TextBlock Grid.Row="3" Text="Ratio test" VerticalAlignment="Center" />
+            <Slider x:Name="RatioSlider" Grid.Row="3" Grid.Column="1" Minimum="50" Maximum="95" Value="75" TickFrequency="1" IsSnapToTickEnabled="True" />
+            <TextBlock x:Name="RatioLabel" Grid.Row="3" Grid.Column="2" VerticalAlignment="Center" HorizontalAlignment="Right" />
+          </Grid>
+        </Expander>
+
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- Result views -->
+    <TabControl x:Name="Tabs" Margin="8,0,0,0">
+      <TabItem Header="Original">
+        <Image x:Name="ViewOriginal" Stretch="Uniform" />
+      </TabItem>
+      <TabItem Header="Segmentation">
+        <Image x:Name="ViewSeg" Stretch="Uniform" />
+      </TabItem>
+      <TabItem Header="Morphology">
+        <Image x:Name="ViewMorph" Stretch="Uniform" />
+      </TabItem>
+      <TabItem Header="ROIs">
+        <Image x:Name="ViewRois" Stretch="Uniform" />
+      </TabItem>
+      <TabItem Header="Features">
+        <Image x:Name="ViewFeat" Stretch="Uniform" />
+      </TabItem>
+      <TabItem Header="Matching">
+        <Grid>
+          <Image x:Name="ViewMatch" Stretch="Uniform" />
+          <TextBlock x:Name="MatchHint" Text="Load a query image to see matches."
+                     HorizontalAlignment="Center" VerticalAlignment="Center" />
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+  </DockPanel>
+</Window>
