@@ -1,3 +1,4 @@
+#Co-Authored with Claude Code
 """Generate a synthetic grayscale test clip (sample.mp4) whose segments trigger all three frame types.
 
 Frames  0-14: static scene A             -> D-frames
