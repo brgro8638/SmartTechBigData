@@ -1,7 +1,6 @@
 # Telestrasjon på endoskopivideo (Big Data, oppgave 2-4)
 
-Denne teksten er for deg som kan programmering og litt bildebehandling, men som ikke kjenner til
-telestrasjon eller sporingsmetodene vi har brukt. Den forklarer hva appen gjør, hvilke parametere
+Denne teksten forklarer hva appen gjør, hvilke parametere
 som finnes, hva de styrer og hva du kan vente deg når du endrer dem.
 
 ```bash
@@ -201,3 +200,5 @@ som kar, kanter mellom fett og bindevev eller små blødningsflekker. Unngå gla
 **Begrensning:** på ekte video har vi ingen fasit. Vi måler derfor *indirekte* kvalitet: om
 trackerne er enige, forward–backward-feil og inlier-ratio. Den eksakte nøyaktigheten er målt på den
 syntetiske testvideoen.
+
+ReadMe er Co-Authored ved hjelp av Claude
