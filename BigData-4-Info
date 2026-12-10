@@ -12,3 +12,11 @@ Løsningen bruker Three.js (JavaScript bibliotek for WebGL) med XPBD. Den kan te
 Alternativt kan den selvsagt kjøres lokalt (les aktuell readme). 
 
 Oppgave 3. Medical AI Image Enhancement (Valeriya)
+Denne løsningen benytter generativ AI til å forbedre oppløsningen på medisinske bilder ved hjelp av Super-Resolution.
+
+Applikasjonen er utviklet i Python med Streamlit som brukergrensesnitt og benytter den ferdigtrente GAN-baserte modellen Real-ESRGAN.
+Modellen øker bildets bredde og høyde med en faktor på fire, noe som gir 16 ganger så mange piksler. Applikasjonen visualiserer originalbildet 
+og det AI-forbedrede bildet, viser oppløsningen før og etter behandling og gir brukeren mulighet til å laste ned resultatet.
+Løsningen ble testet med MR-bilder, CT-bilder og røntgenbilder. Resultatene viser redusert synlig bildestøy og tydeligere konturer enkelte steder, 
+men også mulig tap av fine detaljer. Modellen er ikke spesifikt trent på medisinske bilder, og høyere oppløsning betyr derfor ikke nødvendigvis 
+bedre medisinsk bildekvalitet.
