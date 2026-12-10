@@ -1,4 +1,4 @@
-Generelt om våre løsninger på Big Data oblig 2.
+)Generelt om våre løsninger på Big Data oblig 2.
 
 Oppgave 1.
 
@@ -32,4 +32,10 @@ Vedlagt med løsningen er det er par eksempelvideoer for enkel testing. cars.mp4
 når en fugl flakser voldsomt med vingene som gjør at Shi-Tomasi + Lucas-Kanade "mister" den momentant, og den fanges opp som en ny fugl, som gir feil-telling. Mer robuste features er en åpenbar
 måte løsningen kunne blitt forbedret.
 
-Oppgave 4. Telestration
+Oppgave 4. Telestration (Brede)
+Appens formål er å implementere telestreringsteknologi på en endoskopi-video som proof of consept. 
+Telestrering kan enkelt forklares som å tegne figurer på levende video som følger videoens innhold uavhengig av videoutsnitt, kamerarotasjon og liknende, som om figurene var en del av motivet som er filmet. 
+Appen gjør preprosessering som bl.a innebærer glare-masking, CLAHE og applikasjon av kantmaske før 3 metoder kjøres på videoen: 1. Lukas-Kanade, 2. ORB-punk-matching vha. RANSAC-homografi og 3. Fasekorrelasjon. 
+Appen demonstrerer at alle metodene har egne verdifulle egenskaper men at ingen av de er optimale i seg sjølv. 
+Bygget på Python med Streamlit-frontend.
+
