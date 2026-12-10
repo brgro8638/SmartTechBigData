@@ -61,3 +61,17 @@ algorithms and of implementations. See
 python -m pip install -r BigData-1-3-MedicalImageSuite/python/requirements.txt
 streamlit run BigData-1-3-MedicalImageSuite/python/app.py
 ```
+
+## Motion Estimation Diff-Frame Codec
+
+The `BigData-3-1-Motion-Estimation-Diff-Frame-Codec` folder contains a simplified
+HEVC-style video codec. It uses the absolute difference between consecutive
+frames to choose, per frame, between a plain difference frame, block-matching
+motion estimation (P-frame) or an I-frame. It compares full search, three-step,
+diamond and hexagon search. See
+`BigData-3-1-Motion-Estimation-Diff-Frame-Codec/README.md` for details.
+
+```bash
+python -m pip install -r BigData-3-1-Motion-Estimation-Diff-Frame-Codec/requirements.txt
+streamlit run BigData-3-1-Motion-Estimation-Diff-Frame-Codec/app.py
+```
