@@ -17,7 +17,16 @@ Oppgava implementerer same pipeline i python og Javascrips, i tilleg har den fun
 Appen nalster inn et snitt fra DICOM-bilder gjør normalisering og gausisk smothing, og valgfri PCA. 
 Deretter blri det gjort K-means, thresholding (manuell eller otsu), region growing eller watershed.
 
-Oppgave 4. Dicom 3D Viewer
+Oppgave 4. Dicom 3D Viewer (Valeriya)
+Denne løsningen benytter clustering til segmentering og 3D-visualisering av medisinske DICOM-bilder.
+Applikasjonen er utviklet i Python med PyQt6, SimpleITK, scikit-learn og PyVista. KMeans, DBSCAN, WARD 
+og BIRCH benyttes til å gruppere voxler basert på intensitetsverdier. Bildedataene reduseres i størrelse 
+før clustering for å redusere beregningstiden.
+Resultatene visualiseres som 3D-modeller med mulighet for rotering, zooming og visning av segmenteringen 
+sammen med originalbildet. Applikasjonen gir også brukeren mulighet til å sammenligne to medisinske 
+bildesett ved hjelp av differansebilder.
+Intensitetsgrensene må i enkelte tilfeller justeres manuelt for å oppnå en tydelig visualisering. Løsningen 
+kan videre forbedres ved å inkludere voxelens romlige posisjon i tillegg til intensitetsverdien ved clustering.
 
 Oppgave 5. Watershed vs. Snakes (Tarjei)
 Denne løsningen er en WPF-applikasjon som lar brukeren laste opp medisinske bilder (dicom), og segmentere dem med watershed og en basic contour finder (cv2.findContours). 
