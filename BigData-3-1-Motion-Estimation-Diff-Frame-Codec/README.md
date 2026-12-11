@@ -27,15 +27,40 @@ Simplifications compared to real HEVC: there is no DCT and no real entropy coder
 
 Requires Python 3.9 or newer. Run these commands in the project folder. A virtual environment keeps the packages separate from other Python installs (such as Anaconda's base environment), so nothing there gets upgraded.
 
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python make_sample_video.py
-streamlit run app.py
-```
+1. Create and activate the virtual environment.
 
-Next time, only `source .venv/bin/activate` and `streamlit run app.py` are needed.
+   Linux / macOS:
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+   Windows (PowerShell):
+
+   ```powershell
+   python -m venv .venv
+   .venv\Scripts\Activate.ps1
+   ```
+
+   Windows (Command Prompt):
+
+   ```bat
+   python -m venv .venv
+   .venv\Scripts\activate.bat
+   ```
+
+2. Install the packages, generate the sample clip and start the app (same on all systems):
+
+   ```bash
+   pip install -r requirements.txt
+   python make_sample_video.py
+   streamlit run app.py
+   ```
+
+Next time, only the activate command from step 1 and `streamlit run app.py` are needed.
+
+If PowerShell says running scripts is disabled, run `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned` once, or use Command Prompt instead.
 
 The app opens in the browser. Use the sidebar to upload your own video or to change the thresholds, ME method, block size, search range and quantisation step.
 
